@@ -6,10 +6,7 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/timetable_update/<%= number %>">
-    <label for="id">科目ID</label>
-    <input type="number" name="id" id="id" value="<%= data.id %>" required><br>
-
+  <form action="/timetable/update/<%= id %>" method="POST">
     <label for="name">科目名</label>
     <input type="text" name="name" id="name" value="<%= data.name %>" required><br>
 
@@ -37,6 +34,7 @@
 
     <input type="submit" value="更新">
   </form>
+  <a href="/timetable/<%= id %>">詳細に戻る</a>
   <a href="/timetable">一覧に戻る</a>
 </body>
 </html>

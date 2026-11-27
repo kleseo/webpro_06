@@ -16,8 +16,8 @@
     <tr><td>単位数</td><td><%= data.credit %></td></tr>
     <tr><td>教室</td><td><%= data.room %></td></tr>
   </table>
-  <a href="/timetable_edit/<%= number %>">編集する</a>
-  <a href="/timetable_delete/<%= number %>" onclick="return confirm('この科目を削除しますか？')">削除する</a>
+  <a href="/timetable/edit/<%= id %>">編集する</a>
+  <a href="/timetable/delete/<%= id %>" onclick="return confirm('この科目を削除しますか？')">削除する</a>
   <br>
   <a href="/timetable">一覧に戻る</a>
 </body>

@@ -190,7 +190,7 @@ app.post("/keiyo2/update/:number", (req, res) => {
 });
 
 
-// 時間割・履修科目のデータ（本来ならDBに保存する）
+// 時間割・履修科目のデータ
 let timetable = [
   { id:1, name:"キャリアデザイン1", teacher:"柳瀬昌孝", day:"月", period:1, period_end:2, credit:1, room:"12号館3階教室兼実習室1（新習志野）" },
   { id:2, name:"言語と文化2 ドイツ語", teacher:"岡田安樹浩", day:"月", period:3, period_end:4, credit:2, room:"7202講義室（新習志野）" },
@@ -205,66 +205,71 @@ let timetable = [
   { id:11, name:"アイディアソン 補習_1年生", teacher:"須田宇宙", day:"金", period:6, period_end:7, credit:2, room:"3212演習室（新習志野）" },
 ];
 
-// 一覧表示
+// 一覧
 app.get("/timetable", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   res.render('timetable', { data: timetable });
 });
 
-// 追加（フォームは /public/timetable_add.html）
-app.get("/timetable_add", (req, res) => {
-  const newdata = {
-    id: Number( req.query.id ),
-    name: req.query.name,
-    teacher: req.query.teacher,
-    day: req.query.day,
-    period: Number( req.query.period ),
-    period_end: Number( req.query.period_end ),
-    credit: Number( req.query.credit ),
-    room: req.query.room,
-  };
-  timetable.push( newdata );
-  res.redirect('/timetable');
+// Create
+app.get("/timetable/create", (req, res) => {
+  res.redirect('/public/timetable_new.html');
 });
 
-// 詳細表示
+// Read
 app.get("/timetable/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = timetable[ number ];
-  if( detail === undefined ) return res.status(404).send("科目が見つかりません");
-  res.render('timetable_detail', { data: detail, number: number });
+  res.render('timetable_detail', {id: number, data: detail} );
 });
 
-// 編集画面
-app.get("/timetable_edit/:number", (req, res) => {
+// Delete
+app.get("/timetable/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  timetable.splice( req.params.number, 1 );
+  res.redirect('/timetable' );
+});
+
+// Create
+app.post("/timetable", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = timetable.length + 1;
+  const name = req.body.name;
+  const teacher = req.body.teacher;
+  const day = req.body.day;
+  const period = req.body.period;
+  const period_end = req.body.period_end;
+  const credit = req.body.credit;
+  const room = req.body.room;
+  timetable.push( { id: id, name: name, teacher: teacher, day: day, period: period, period_end: period_end, credit: credit, room: room } );
+  console.log( timetable );
+  res.render('timetable', {data: timetable} );
+});
+
+// Edit
+app.get("/timetable/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = timetable[ number ];
-  if( detail === undefined ) return res.status(404).send("科目が見つかりません");
-  res.render('timetable_edit', { data: detail, number: number });
+  res.render('timetable_edit', {id: number, data: detail} );
 });
 
-// 更新
-app.get("/timetable_update/:number", (req, res) => {
-  const number = req.params.number;
-  if( timetable[ number ] === undefined ) return res.status(404).send("科目が見つかりません");
-  timetable[ number ] = {
-    id: Number( req.query.id ),
-    name: req.query.name,
-    teacher: req.query.teacher,
-    day: req.query.day,
-    period: Number( req.query.period ),
-    period_end: Number( req.query.period_end ),
-    credit: Number( req.query.credit ),
-    room: req.query.room,
-  };
-  res.redirect('/timetable');
-});
-
-// 削除
-app.get("/timetable_delete/:number", (req, res) => {
-  const number = Number( req.params.number );
-  if( timetable[ number ] === undefined ) return res.status(404).send("科目が見つかりません");
-  timetable.splice( number, 1 );
-  res.redirect('/timetable');
+// Update
+app.post("/timetable/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  timetable[req.params.number].name = req.body.name;
+  timetable[req.params.number].teacher = req.body.teacher;
+  timetable[req.params.number].day = req.body.day;
+  timetable[req.params.number].period = req.body.period;
+  timetable[req.params.number].period_end = req.body.period_end;
+  timetable[req.params.number].credit = req.body.credit;
+  timetable[req.params.number].room = req.body.room;
+  console.log( timetable );
+  res.redirect('/timetable' );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
