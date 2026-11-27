@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ONE OK ROCKの曲</title>
+</head>
+<body>
+  <h2>ONE OK ROCKの曲一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>曲名</th><th>アルバム</th><th>発売年</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/oneokrock/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.album %></td>
+        <td><%= row.year %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/oneokrock/create">追加</a>
+</body>
+</html>

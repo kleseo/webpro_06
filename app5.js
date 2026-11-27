@@ -272,4 +272,78 @@ app.post("/timetable/update/:number", (req, res) => {
   res.redirect('/timetable' );
 });
 
+
+// ONE OK ROCKの曲のデータ（本来ならDBに保存する）
+let oneokrock = [
+  { id:1, title:"完全感覚Dreamer", album:"Niche Syndrome", year:2010, memo:"" },
+  { id:2, title:"Wherever you are", album:"Niche Syndrome", year:2010, memo:"" },
+  { id:3, title:"アンサイズニア", album:"残響リファレンス", year:2011, memo:"" },
+  { id:4, title:"The Beginning", album:"人生×僕=", year:2013, memo:"" },
+  { id:5, title:"Mighty Long Fall", album:"35xxxv", year:2015, memo:"" },
+  { id:6, title:"We are", album:"Ambitions", year:2017, memo:"" },
+  { id:7, title:"Wasted Nights", album:"Eye of the Storm", year:2019, memo:"" },
+  { id:8, title:"Renegades", album:"Luxury Disease", year:2022, memo:"" },
+];
+
+// 一覧
+app.get("/oneokrock", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('oneokrock', {data: oneokrock} );
+});
+
+// Create
+app.get("/oneokrock/create", (req, res) => {
+  res.redirect('/public/oneokrock_new.html');
+});
+
+// Read
+app.get("/oneokrock/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = oneokrock[ number ];
+  res.render('oneokrock_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/oneokrock/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  oneokrock.splice( req.params.number, 1 );
+  res.redirect('/oneokrock' );
+});
+
+// Create
+app.post("/oneokrock", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = oneokrock.length + 1;
+  const title = req.body.title;
+  const album = req.body.album;
+  const year = req.body.year;
+  const memo = req.body.memo;
+  oneokrock.push( { id: id, title: title, album: album, year: year, memo: memo } );
+  console.log( oneokrock );
+  res.render('oneokrock', {data: oneokrock} );
+});
+
+// Edit
+app.get("/oneokrock/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = oneokrock[ number ];
+  res.render('oneokrock_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/oneokrock/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  oneokrock[req.params.number].title = req.body.title;
+  oneokrock[req.params.number].album = req.body.album;
+  oneokrock[req.params.number].year = req.body.year;
+  oneokrock[req.params.number].memo = req.body.memo;
+  console.log( oneokrock );
+  res.redirect('/oneokrock' );
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

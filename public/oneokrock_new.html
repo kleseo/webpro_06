@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <h2>ONE OK ROCKの曲を追加する</h2>
+    <form action="/oneokrock" method="POST">
+        <label for="title">曲名</label>
+        <input type="text" name="title" id="title" required><br>
+
+        <label for="album">アルバム</label>
+        <input type="text" name="album" id="album"><br>
+
+        <label for="year">発売年</label>
+        <input type="number" name="year" id="year" min="2005" max="2100" required><br>
+
+        <label for="memo">メモ</label>
+        <input type="text" name="memo" id="memo"><br>
+
+        <input type="submit" value="登録">
+    </form>
+    <a href="/oneokrock">曲一覧に戻る</a>
+</body>
+</html>

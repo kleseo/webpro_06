@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/oneokrock/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>曲名</td><td><input type="text" name="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>アルバム</td><td><input type="text" name="album" value="<%= data.album %>"></td></tr>
+      <tr><td>発売年</td><td><input type="number" name="year" value="<%= data.year %>" min="2005" max="2100" required></td></tr>
+      <tr><td>メモ</td><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/oneokrock/<%= id %>">詳細に戻る</a>
+  <a href="/oneokrock">曲一覧に戻る</a>
+</body>
+</html>
