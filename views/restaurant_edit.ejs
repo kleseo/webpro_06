@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/restaurant/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>店名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" value="<%= data.genre %>"></td></tr>
+      <tr><td>場所</td><td><input type="text" name="place" value="<%= data.place %>"></td></tr>
+      <tr><td>食べたもの</td><td><input type="text" name="food" value="<%= data.food %>"></td></tr>
+      <tr><td>評価(1〜5)</td><td><input type="number" name="rating" value="<%= data.rating %>" min="1" max="5" required></td></tr>
+      <tr><td>メモ</td><td><input type="text" name="memo" value="<%= data.memo %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/restaurant/<%= id %>">詳細に戻る</a>
+  <a href="/restaurant">一覧に戻る</a>
+</body>
+</html>

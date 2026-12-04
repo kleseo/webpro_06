@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <h2>行ったお店を追加する</h2>
+    <form action="/restaurant" method="POST">
+        <label for="name">店名</label>
+        <input type="text" name="name" id="name" required><br>
+
+        <label for="genre">ジャンル</label>
+        <input type="text" name="genre" id="genre"><br>
+
+        <label for="place">場所</label>
+        <input type="text" name="place" id="place"><br>
+
+        <label for="food">食べたもの</label>
+        <input type="text" name="food" id="food"><br>
+
+        <label for="rating">評価(1〜5)</label>
+        <input type="number" name="rating" id="rating" min="1" max="5" required><br>
+
+        <label for="memo">メモ</label>
+        <input type="text" name="memo" id="memo"><br>
+
+        <input type="submit" value="登録">
+    </form>
+    <a href="/restaurant">一覧に戻る</a>
+</body>
+</html>

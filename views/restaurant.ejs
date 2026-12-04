@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>行ったお店の記録</title>
+</head>
+<body>
+  <h2>行ったお店の記録</h2>
+  <table border="1">
+    <tr><th>ID</th><th>店名</th><th>ジャンル</th><th>場所</th><th>評価</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/restaurant/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.genre %></td>
+        <td><%= row.place %></td>
+        <td><%= '★'.repeat( Number(row.rating) ) %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/restaurant/create">追加</a>
+</body>
+</html>

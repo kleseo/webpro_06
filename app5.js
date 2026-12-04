@@ -346,4 +346,79 @@ app.post("/oneokrock/update/:number", (req, res) => {
   res.redirect('/oneokrock' );
 });
 
+
+// 行ったお店（食べたもの）の記録のデータ（本来ならDBに保存する）
+let restaurant = [
+  { id:1, name:"壱角屋", genre:"ラーメン", place:"津田沼", food:"醤油ラーメン", rating:4, memo:"次は味噌を頼む" },
+  { id:2, name:"しゃぶ葉", genre:"カレー", place:"津田沼", food:"カツカレー", rating:5, memo:"" },
+  { id:3, name:"すき屋", genre:"定食", place:"新習志野", food:"唐揚げ定食", rating:3, memo:"量が多い" },
+  { id:4, name:"つるとんたん", genre:"カフェ", place:"新習志野", food:"パンケーキ", rating:4, memo:"" },
+  { id:5, name:"湘南パンケーキ", genre:"丼もの", place:"津田沼", food:"牛丼（並）", rating:3, memo:"授業の合間に行ける" },
+];
+
+// 一覧
+app.get("/restaurant", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('restaurant', {data: restaurant} );
+});
+
+// Create
+app.get("/restaurant/create", (req, res) => {
+  res.redirect('/public/restaurant_new.html');
+});
+
+// Read
+app.get("/restaurant/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = restaurant[ number ];
+  res.render('restaurant_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/restaurant/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  restaurant.splice( req.params.number, 1 );
+  res.redirect('/restaurant' );
+});
+
+// Create
+app.post("/restaurant", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = restaurant.length + 1;
+  const name = req.body.name;
+  const genre = req.body.genre;
+  const place = req.body.place;
+  const food = req.body.food;
+  const rating = req.body.rating;
+  const memo = req.body.memo;
+  restaurant.push( { id: id, name: name, genre: genre, place: place, food: food, rating: rating, memo: memo } );
+  console.log( restaurant );
+  res.render('restaurant', {data: restaurant} );
+});
+
+// Edit
+app.get("/restaurant/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = restaurant[ number ];
+  res.render('restaurant_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/restaurant/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  restaurant[req.params.number].name = req.body.name;
+  restaurant[req.params.number].genre = req.body.genre;
+  restaurant[req.params.number].place = req.body.place;
+  restaurant[req.params.number].food = req.body.food;
+  restaurant[req.params.number].rating = req.body.rating;
+  restaurant[req.params.number].memo = req.body.memo;
+  console.log( restaurant );
+  res.redirect('/restaurant' );
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

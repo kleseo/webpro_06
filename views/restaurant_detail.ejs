@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>店名</td><td><%= data.name %></td></tr>
+    <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+    <tr><td>場所</td><td><%= data.place %></td></tr>
+    <tr><td>食べたもの</td><td><%= data.food %></td></tr>
+    <tr><td>評価</td><td><%= '★'.repeat( Number(data.rating) ) %>（<%= data.rating %>）</td></tr>
+    <tr><td>メモ</td><td><%= data.memo %></td></tr>
+  </table>
+  <a href="/restaurant/edit/<%= id %>">編集</a>
+  <a href="/restaurant/delete/<%= id %>" onclick="return confirm('このお店の記録を削除しますか？')">削除</a>
+  <br>
+  <a href="/restaurant">一覧に戻る</a>
+</body>
+</html>
