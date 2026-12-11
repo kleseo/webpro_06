@@ -13,13 +13,13 @@ ONE OK ROCKの曲管理アプリ | /oneokrock | [spec_oneokrock.md](spec_oneokro
 - サーバのプログラムは app5.js の1ファイルで，先頭に "use strict"; を付けている
 - Node.js と Express を使用し，テンプレートエンジンには EJS を使用する
 - ポート番号は 8080 である
-- データはデータベースではなく，app5.js 内の変数（配列）に記録する
-- リソース名とページ遷移を統一している（以下の 〇〇 にリソース名が入る）
+- データはデータベースではなく，app5.js 内の配列の変数に記録する
+- リソース名とページ遷移を統一している．以下の表の 〇〇 にはリソース名が入る
 
 機能 | 表示・フォーム | 実際の処理 | 処理後に表示する内容
 -|-|-|-
 一覧 | GET /〇〇 | - | -
-新規登録 | GET /〇〇/create | POST /〇〇 | 一覧（res.render で表示）
+新規登録 | GET /〇〇/create | POST /〇〇 | res.render で一覧を表示
 詳細表示 | GET /〇〇/:number | - | -
-編集・更新 | GET /〇〇/edit/:number | POST /〇〇/update/:number | 一覧（/〇〇 にリダイレクト）
-削除 | 詳細表示の削除リンク | GET /〇〇/delete/:number | 一覧（/〇〇 にリダイレクト）
+編集・更新 | GET /〇〇/edit/:number | POST /〇〇/update/:number | /〇〇 にリダイレクトして一覧を表示
+削除 | 詳細表示の削除リンク | GET /〇〇/delete/:number | /〇〇 にリダイレクトして一覧を表示

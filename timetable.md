@@ -15,15 +15,15 @@ state "/timetable/delete/:number<br>削除処理" as delete
 [*] --> list
 list --> detail:科目名を選択
 detail --> list:一覧に戻る
-detail --> edit:編集する
-edit --> update:更新(1)
+detail --> edit:編集
+edit --> update:登録(1)
 update --> list:リダイレクト
 edit --> detail:詳細に戻る
 list --> create:追加
 create --> newform:リダイレクト
 newform --> insert:登録(2)
 insert --> list:一覧を表示
-detail --> delete:削除する（確認ダイアログでOK）
+detail --> delete:削除（確認ダイアログでOK）
 delete --> list:リダイレクト
 ```
 

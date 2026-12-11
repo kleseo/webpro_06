@@ -7,10 +7,10 @@
 
 項目 | 内容
 -|-
-サーバのプログラム | app5.js（先頭に "use strict"; を付けている）
-使用している技術 | Node.js，Express，EJS（テンプレートエンジン）
+サーバのプログラム | app5.js
+使用している技術 | Node.js，Express，テンプレートエンジンの EJS
 ポート番号 | 8080
-データの記録先 | app5.js 内の変数 timetable（配列）
+データの記録先 | app5.js 内の配列 timetable
 
 データはデータベースではなく変数に記録しているため，サーバを停止すると追加・編集・削除した内容は消え，初期状態に戻る．
 
@@ -18,7 +18,7 @@
 
 ファイル | 役割
 -|-
-app5.js | サーバのプログラム（データと処理）
+app5.js | サーバのプログラム
 views/timetable.ejs | 一覧表示のテンプレート
 views/timetable_detail.ejs | 詳細表示のテンプレート
 views/timetable_edit.ejs | 編集画面のテンプレート
@@ -33,7 +33,7 @@ public/timetable_new.html | 新規登録のフォーム
 id | 数値 | 識別番号 | 1
 name | 文字列 | 科目名 | キャリアデザイン1
 teacher | 文字列 | 担当教員 | 柳瀬昌孝
-day | 文字列 | 曜日（月〜金） | 月
+day | 文字列 | 月〜金の曜日 | 月
 period | 数値 | 開始時限 | 1
 period_end | 数値 | 終了時限 | 2
 credit | 数値 | 単位数 | 1
@@ -46,18 +46,18 @@ room | 文字列 | 教室 | 12号館3階教室兼実習室1（新習志野）
 機能 | 表示・フォーム | 実際の処理 | 処理後に表示する内容
 -|-|-|-
 一覧 | GET /timetable | - | -
-新規登録 | GET /timetable/create | POST /timetable | 一覧（res.render で表示）
+新規登録 | GET /timetable/create | POST /timetable | res.render で一覧を表示
 詳細表示 | GET /timetable/:number | - | -
-編集・更新 | GET /timetable/edit/:number | POST /timetable/update/:number | 一覧（/timetable にリダイレクト）
-削除 | 詳細表示の削除リンク | GET /timetable/delete/:number | 一覧（/timetable にリダイレクト）
+編集・更新 | GET /timetable/edit/:number | POST /timetable/update/:number | /timetable にリダイレクトして一覧を表示
+削除 | 詳細表示の削除リンク | GET /timetable/delete/:number | /timetable にリダイレクトして一覧を表示
 
 リソース名とページ遷移は，ほかの2つのシステムと統一している．
 
 :number と id の違いは次のとおりである．
 
-- :number は，配列 timetable の添字（0から始まる）である．一覧表示で上から何番目かを表す
-- id は，データに付けた識別番号（1から始まる）である
-- テンプレートに渡す id という名前の変数は，:number の値（配列の添字）である．データの id は data.id で参照する
+- :number は，0から始まる配列 timetable の添字である．一覧表示で上から何番目かを表す
+- id は，データに付けた1から始まる識別番号である
+- テンプレートに渡す id という名前の変数は，:number の値，つまり配列の添字である．データの id は data.id で参照する
 - 削除すると，それより後ろのデータの :number は1つずつ小さくなる
 
 ## 4. ページ遷移
@@ -76,15 +76,15 @@ state "GET /timetable/delete/:number<br>削除処理" as delete
 [*] --> list
 list --> detail:科目名をクリック
 detail --> list:一覧に戻る
-detail --> edit:編集する
-edit --> update:更新
+detail --> edit:編集
+edit --> update:登録
 update --> list:リダイレクト
 edit --> detail:詳細に戻る
 list --> create:追加
 create --> newform:リダイレクト
 newform --> insert:登録
 insert --> list:一覧を表示
-detail --> delete:削除する（確認ダイアログでOK）
+detail --> delete:削除，確認ダイアログでOK
 delete --> list:リダイレクト
 ```
 
@@ -94,10 +94,10 @@ delete --> list:リダイレクト
 -|-|-
 一覧 | 科目名のリンクをクリック | 詳細表示
 一覧 | 「追加」リンクをクリック | 新規登録フォーム
-詳細表示 | 「編集する」リンクをクリック | 編集画面
-詳細表示 | 「削除する」リンクをクリックし，確認ダイアログで「OK」を押す | 削除処理の後，一覧
+詳細表示 | 「編集」リンクをクリック | 編集画面
+詳細表示 | 「削除」リンクをクリックし，確認ダイアログで「OK」を押す | 削除処理の後，一覧
 詳細表示 | 「一覧に戻る」リンクをクリック | 一覧
-編集画面 | 「更新」ボタンを押す | 更新処理の後，一覧
+編集画面 | 「登録」ボタンを押す | 更新処理の後，一覧
 編集画面 | 「詳細に戻る」リンクをクリック | 詳細表示
 編集画面 | 「一覧に戻る」リンクをクリック | 一覧
 新規登録フォーム | 「登録」ボタンを押す | 登録処理の後，一覧
@@ -110,50 +110,50 @@ delete --> list:リダイレクト
 
 ## 5. リソース名ごとの機能の詳細
 
-### GET /timetable（一覧）
+### 一覧：GET /timetable
 
 - 配列 timetable を timetable.ejs に渡し，表として表示する
-- 表示する項目は，曜日，時限（開始〜終了），科目名 である
-- 科目名は，詳細表示（/timetable/:number）へのリンクにする
-- 表の下に，新規登録（/timetable/create）へのリンクを置く
+- 表示する項目は，曜日，開始〜終了の時限，科目名 である
+- 科目名は，詳細表示 /timetable/:number へのリンクにする
+- 表の下に，新規登録 /timetable/create へのリンクを置く
 
-### GET /timetable/create（新規登録）
+### 新規登録：GET /timetable/create
 
 - 新規登録フォーム /public/timetable_new.html にリダイレクトする
 - app5.js では，/timetable/:number より前に書く必要がある．後に書くと，create が :number として扱われてしまう
 
-### POST /timetable（新規登録処理）
+### 新規登録処理：POST /timetable
 
-- パラメータはリクエストボディ（req.body）で受け取る．パラメータは「6. パラメータ」を参照すること
-- id は自動で付ける（配列 timetable の長さ + 1）．フォームでは入力しない
+- パラメータはリクエストボディから req.body で受け取る．パラメータは「6. パラメータ」を参照すること
+- id は配列 timetable の長さ + 1 として自動で付ける．フォームでは入力しない
 - 配列の最後にデータを追加し，一覧を res.render で表示する
 
-### GET /timetable/:number（詳細表示）
+### 詳細表示：GET /timetable/:number
 
 - 配列 timetable の :number 番目のデータを timetable_detail.ejs に渡し，全項目を表示する
-- 「編集する」「削除する」「一覧に戻る」のリンクを置く
-- 削除リンクには，確認ダイアログ（「この科目を削除しますか？」）を表示する処理を付ける
+- 「編集」「削除」「一覧に戻る」のリンクを置く
+- 削除リンクには，「この科目を削除しますか？」という確認ダイアログを表示する処理を付ける
 
-### GET /timetable/edit/:number（編集）
+### 編集：GET /timetable/edit/:number
 
 - 配列 timetable の :number 番目のデータを timetable_edit.ejs に渡し，フォームに今の値を入れて表示する
-- 曜日は選択式（select）で，今の曜日を選んだ状態で表示する．
+- 曜日は select タグによる選択式で，今の曜日を選んだ状態で表示する．
 - フォームは POST で /timetable/update/:number に送る
 
-### POST /timetable/update/:number（更新処理）
+### 更新処理：POST /timetable/update/:number
 
-- パラメータはリクエストボディ（req.body）で受け取る．パラメータは「6. パラメータ」を参照すること
+- パラメータはリクエストボディから req.body で受け取る．パラメータは「6. パラメータ」を参照すること
 - 配列 timetable の :number 番目のデータの各項目を書き換える．id は変更しない
 - /timetable にリダイレクトする
 
-### GET /timetable/delete/:number（削除処理）
+### 削除処理：GET /timetable/delete/:number
 
 - 配列 timetable の :number 番目のデータを splice で削除する
 - /timetable にリダイレクトする
 
 ## 6. パラメータ
 
-新規登録（POST /timetable）と更新（POST /timetable/update/:number）で送るパラメータは同じである．
+新規登録の POST /timetable と，更新の POST /timetable/update/:number で送るパラメータは同じである．
 更新のときは，フォームに今の値が入った状態で表示される．
 
 パラメータ名 | 入力欄の種類 | 内容 | 条件
@@ -170,13 +170,13 @@ room | text | 教室 | 空でも可
 
 技術 | 概要 | 採用理由
 -|-|-
-確認ダイアログ（confirm()） | ブラウザに「OK」「キャンセル」を選ぶ小さな画面を表示する JavaScript の機能．リンクに onclick="return confirm('...')" と書くと，「キャンセル」を押したときにリンク先へ移動しない | 削除は元に戻せないため，誤って削除するのを防ぐ
+確認ダイアログ confirm() | ブラウザに「OK」「キャンセル」を選ぶ小さな画面を表示する JavaScript の機能．リンクに onclick="return confirm('...')" と書くと，「キャンセル」を押したときにリンク先へ移動しない | 削除は元に戻せないため，誤って削除するのを防ぐ
 select タグ | 決まった選択肢から1つを選ぶ入力欄 | 曜日は「月〜金」に決まっているため，入力ミスを防ぐ
 
 ## 8. 分かっている問題点
 
 - ID の重複：id を配列の長さ + 1 で付けているため，削除した後に追加すると id が重複する
 - 二重登録：新規登録の後は res.render で一覧を表示するため，その画面で再読み込みしてフォームを再送信すると，同じデータがもう1件登録される
-- 存在しない番号：存在しない :number（例：/timetable/99）を開くと，エラー画面（500）になる．番号のチェックをしていない
+- 存在しない番号：存在しない :number，例えば /timetable/99 を開くと，ステータスコード500のエラー画面になる．番号のチェックをしていない
 - 番号のずれ：2つのタブで開き，片方で削除すると，もう片方の :number がずれ，別のデータを編集・削除してしまう恐れがある
 - データの保存：データは変数に記録しているため，サーバを停止すると追加・編集・削除した内容は消える

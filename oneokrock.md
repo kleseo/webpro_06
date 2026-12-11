@@ -14,7 +14,7 @@ state "/oneokrock/delete/:number<br>削除処理" as delete
 
 [*] --> list
 list --> detail:曲名を選択
-detail --> list:曲一覧に戻る
+detail --> list:一覧に戻る
 detail --> edit:編集
 edit --> update:登録(1)
 update --> list:リダイレクト
