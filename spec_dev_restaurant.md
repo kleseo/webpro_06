@@ -18,7 +18,7 @@
 
 ファイル | 役割
 -|-
-app5.js | データと処理を書いたサーバのプログラム
+app5.js | サーバのプログラム
 views/restaurant.ejs | 一覧表示のテンプレート
 views/restaurant_detail.ejs | 詳細表示のテンプレート
 views/restaurant_edit.ejs | 編集画面のテンプレート

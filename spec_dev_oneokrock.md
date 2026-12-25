@@ -18,7 +18,7 @@ ONE OK ROCKの曲について，収録アルバム・発売年・メモを管理
 
 ファイル | 役割
 -|-
-app5.js | データと処理を書いたサーバのプログラム
+app5.js | サーバのプログラム
 views/oneokrock.ejs | 一覧表示のテンプレート
 views/oneokrock_detail.ejs | 詳細表示のテンプレート
 views/oneokrock_edit.ejs | 編集画面のテンプレート
