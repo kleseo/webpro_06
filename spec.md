@@ -8,9 +8,9 @@ https://github.com/kleseo/webpro_06
 
 システム | リソース名 | 開発者向け仕様書
 -|-|-
-履修科目管理アプリ | /timetable | [spec_timetable.md](spec_timetable.md)
-ONE OK ROCKの曲管理アプリ | /oneokrock | [spec_oneokrock.md](spec_oneokrock.md)
-行ったお店の記録アプリ | /restaurant | [spec_restaurant.md](spec_restaurant.md)
+履修科目管理アプリ | /timetable | [spec_dev_timetable.md](spec_dev_timetable.md)
+ONE OK ROCKの曲管理アプリ | /oneokrock | [spec_dev_oneokrock.md](spec_dev_oneokrock.md)
+行ったお店の記録アプリ | /restaurant | [spec_dev_restaurant.md](spec_dev_restaurant.md)
 
 管理者向けと利用者向けの仕様書は，次のファイルにまとめている．
 
