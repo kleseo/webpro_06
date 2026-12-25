@@ -28,7 +28,6 @@
   - [x] 起動方法 :writing_hand:
   - [x] 起動できない場合 :writing_hand:
   - [x] 終了方法 :writing_hand:
-  - [x] 分かっている不具合 :writing_hand:
 - [x] 利用者向けドキュメントの作業
   - [x] 構成の検討 :thinking:
   - [x] スクリーンショットの保存と整理 :computer:
@@ -40,4 +39,4 @@
   - [x] データ追加 :writing_hand:
   - [x] データ削除 :writing_hand:
   - [x] データ編集 :writing_hand:
-- [ ] 提出 :tada:
+- [x] 提出 :tada:
