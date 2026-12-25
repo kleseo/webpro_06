@@ -349,11 +349,11 @@ app.post("/oneokrock/update/:number", (req, res) => {
 
 // 行ったお店（食べたもの）の記録のデータ（本来ならDBに保存する）
 let restaurant = [
-  { id:1, name:"壱角屋", genre:"ラーメン", place:"津田沼", food:"醤油ラーメン", rating:4, memo:"次は味噌を頼む" },
-  { id:2, name:"しゃぶ葉", genre:"カレー", place:"津田沼", food:"カツカレー", rating:5, memo:"" },
-  { id:3, name:"すき屋", genre:"定食", place:"新習志野", food:"唐揚げ定食", rating:3, memo:"量が多い" },
-  { id:4, name:"つるとんたん", genre:"カフェ", place:"新習志野", food:"パンケーキ", rating:4, memo:"" },
-  { id:5, name:"湘南パンケーキ", genre:"丼もの", place:"津田沼", food:"牛丼（並）", rating:3, memo:"授業の合間に行ける" },
+  { id:1, name:"壱角家", genre:"ラーメン", place:"津田沼", food:"豚骨醤油ラーメン", rating:4, memo:"油そばもうまいらしい" },
+  { id:2, name:"しゃぶ葉", genre:"しゃぶしゃぶ", place:"津田沼", food:"豚しゃぶ", rating:3, memo:"次は豚と牛両方のコースを頼む" },
+  { id:3, name:"すき家", genre:"牛丼", place:"津田沼", food:"高菜明太牛丼", rating:4, memo:"温玉つけた" },
+  { id:4, name:"つるとんたん", genre:"うどん", place:"千代田区丸の内", food:"もつ鍋のおうどん", rating:4, memo:"まじうまい" },
+  { id:5, name:"湘南パンケーキ", genre:"カフェ", place:"津田沼", food:"アップルコンポート&キャラメルソースパンケーキ", rating:4, memo:"次はロイヤルミルクティーパンケーキも食う" },
 ];
 
 // 一覧

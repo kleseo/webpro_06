@@ -16,7 +16,11 @@
     <label for="day">曜日</label>
     <select name="day" id="day">
       <% for( let d of ["月","火","水","木","金"] ) { %>
-        <option value="<%= d %>" <%= d === data.day ? "selected" : "" %>><%= d %></option>
+        <% if( d === data.day ) { %>
+          <option value="<%= d %>" selected><%= d %></option>
+        <% } else { %>
+          <option value="<%= d %>"><%= d %></option>
+        <% } %>
       <% } %>
     </select><br>
 
